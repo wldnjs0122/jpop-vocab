@@ -1,0 +1,27 @@
+The data files in this package (@langle/ja-ko) are licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+They are derived from:
+- Korean Wiktionary (위키낱말사전), Japanese entries (https://ko.wiktionary.org/), extracted by wiktextract and published by kaikki.org. By the contributors to the Korean Wiktionary, listed in each page's history. License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+- English Wiktionary, translation tables (https://kaikki.org/dictionary/English/), extracted by wiktextract and published by kaikki.org. By the contributors to Wiktionary, listed in each page's history. License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+- Korean Wiktionary (위키낱말사전), Korean entries' translation tables (https://ko.wiktionary.org/), extracted by wiktextract and published by kaikki.org. By the contributors to the Korean Wiktionary, listed in each page's history. License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+- JMdict (JMdict_e: the Japanese and English parts) (https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project). By the Electronic Dictionary Research and Development Group (EDRDG), Jim Breen and the JMdict contributors. License: CC BY-SA 4.0, under the EDRDG licence (https://www.edrdg.org/edrdg/licence.html).
+- AI-written meanings and sense order (https://github.com/stkhat/langle/tree/main/data/llm/ja-ko). By Claude (Anthropic), run for Langle. License: no third-party license (written by AI).
+
+Changes from the sources: entries were selected, filtered and reformatted; some meanings were written by AI, and AI put common words' senses in order and left out some wrong ones.
+
+-------------------------------------------------------------------------------
+
+JMdict (the Japanese-Multilingual Dictionary): JMdict_e, the file of 2026-12-06.
+
+This package uses the JMdict dictionary files. These files are the property of the
+Electronic Dictionary Research and Development Group (EDRDG), and are used in
+conformance with the Group's licence (https://www.edrdg.org/edrdg/licence.html).
+The EDRDG's home page: https://www.edrdg.org/. The JMdict project:
+https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project.
+
+Only JMdict's Japanese and English parts are used. The files are licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/); the data derived from them here is
+under the same licence.
