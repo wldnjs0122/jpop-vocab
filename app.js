@@ -285,7 +285,7 @@ function viewHome() {
   let h = `<header class="top"><div class="brand"><span class="jp">うたことば</span><span class="ko">좋아하는 노래로 외우는 일본어 단어장</span></div></header>`;
   if (c.total) {
     const n = c.due + c.fresh;
-    h += `<section class="today"><div><div class="eyebrow">TODAY · ${dateKey().replace(/-/g, '.')}</div>
+    h += `<section class="today"><div><div class="eyebrow">오늘 · ${dateKey().replace(/-/g, '.')}</div>
       <div class="big">${n ? `오늘 외울 단어 <b>${n}</b>개` : '오늘 복습 끝!'}</div>
       <div class="sub">${st ? `연속 ${st}일째` : '오늘 첫 퀴즈를 풀어 보세요'} · 이번 주 ${week}문제</div></div>
       <button class="btn red" data-act="goQuiz">${n ? '퀴즈 시작' : '더 연습하기'}</button></section>`;
@@ -294,14 +294,14 @@ function viewHome() {
     h += `<div class="empty"><div class="paper-card">窓の外で <span class="mk">星</span>がひとつ<br><span class="mk">消えた</span><br><span class="muted small">← 모르는 단어에 형광펜</span></div>
       <h2>첫 노래를 넣어 볼까요?</h2>
       <p>좋아하는 곡 가사를 붙여 넣으면, 모르는 단어만 골라 읽기와 뜻이 붙은 단어장으로 만들어 줘요.</p>
-      <div class="chips" style="justify-content:center"><a class="btn primary" href="#/new">가사 넣기</a><button class="btn ghost" data-act="sample">예시로 해 보기</button></div></div>`;
+      <div class="chips" style="justify-content:center"><a class="btn primary" href="#/new">가사 붙여 넣기</a><button class="btn ghost" data-act="sample">예시 가사로 해 보기</button></div></div>`;
   } else {
-    h += `<div class="sec-h"><h2>내 노래</h2><span class="count">${songs.length} TRACKS</span></div><div class="covers">`;
+    h += `<div class="sec-h"><h2>내 노래</h2><span class="count">${songs.length}곡</span></div><div class="covers">`;
     songs.forEach(s => {
       const nv = vocabList().filter(v => v.ex.some(x => x.sid === s.id)).length;
       h += `<a class="tile" href="#/song/${s.id}">${coverHTML(s)}<div class="tile-t jp">${esc(s.title)}</div><div class="tile-a">${esc(s.artist || '가수 미상')} · 단어 ${nv}</div></a>`;
     });
-    h += `<a class="tile" href="#/new"><div class="cover add"><span class="plus">＋</span><span>새 노래</span></div></a></div>`;
+    h += `<a class="tile" href="#/new"><div class="cover add"><span class="plus"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>새 노래 넣기</span></div></a></div>`;
   }
   view.innerHTML = h;
 }
@@ -335,14 +335,14 @@ function failLoad(e) {
 /* ═════════ 노래 추가·수정 ═════════ */
 function viewEdit(id) {
   const s = id ? S.songs.find(x => x.id === id) : null;
-  view.innerHTML = `<div class="backbar"><a class="icon-btn" href="${s ? '#/song/' + s.id : '#/'}" aria-label="뒤로">‹</a></div>
+  view.innerHTML = `<div class="backbar"><a class="icon-btn" href="${s ? '#/song/' + s.id : '#/'}" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></div>
   <h1 class="page-h" style="margin-bottom:20px">${s ? '가사 고치기' : '새 노래 넣기'}</h1>
   <form id="songForm" autocomplete="off">
     <label class="field"><span>곡 제목</span><input class="input jp" name="title" required maxlength="80" placeholder="예) Lemon" value="${esc(s?.title || '')}"></label>
     <label class="field"><span>가수</span><input class="input" name="artist" maxlength="60" placeholder="예) 米津玄師" value="${esc(s?.artist || '')}"></label>
     <label class="field"><span>가사</span><textarea class="textarea" name="text" required placeholder="여기에 가사를 붙여 넣어 주세요&#10;&#10;한 줄씩 그대로 넣으면 돼요.">${esc(s?.text || '')}</textarea></label>
-    <div class="hint">🔒<div>가사는 이 기기 안에만 저장되고 어디에도 올라가지 않아요. 저작권이 있는 가사라서 앱에 미리 넣어 두지 않았어요.</div></div>
-    <div style="display:flex;gap:10px;margin-top:20px"><button class="btn primary block" type="submit">${s ? '고친 가사 저장' : '단어 나누기'}</button></div>
+    <div class="hint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div>가사는 이 기기 안에만 저장되고 어디에도 올라가지 않아요. 저작권이 있는 가사라서 앱에 미리 넣어 두지 않았어요.</div></div>
+    <div style="display:flex;gap:10px;margin-top:20px"><button class="btn primary block" type="submit">${s ? '고친 가사 저장' : '가사에서 단어 나누기'}</button></div>
   </form>`;
   $('#songForm').onsubmit = async ev => {
     ev.preventDefault();
@@ -370,11 +370,11 @@ async function viewSong(arg) {
   SONG = { song, units: song.lines.map(unitsOf), tab: tab === 'pick' ? 'pick' : 'lyrics', sel: new Set() };
   const idx = S.songs.indexOf(song) + 1;
   const nv = vocabList().filter(v => v.ex.some(x => x.sid === song.id)).length;
-  view.innerHTML = `<div class="backbar"><a class="icon-btn" href="#/" aria-label="뒤로">‹</a><button class="icon-btn" data-act="songMenu" aria-label="메뉴">⋯</button></div>
+  view.innerHTML = `<div class="backbar"><a class="icon-btn" href="#/" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><button class="icon-btn" data-act="songMenu" aria-label="메뉴"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
   <section class="song-hero">${coverHTML(song)}<div>
     <div class="eyebrow">TRACK ${String(idx).padStart(2, '0')}</div>
     <h1 class="jp">${esc(song.title)}</h1><div class="art">${esc(song.artist || '가수 미상')}</div>
-    <div class="meta-line">${song.lines.filter(l => l.length).length} LINES · 단어장 ${nv}</div></div></section>
+    <div class="meta-line">${song.lines.filter(l => l.length).length}줄 · 단어장 ${nv}개</div></div></section>
   <div class="seg" role="tablist"><button data-act="songTab" data-t="lyrics">가사 보기</button><button data-act="songTab" data-t="pick">단어 뽑기 <span class="badge" id="pickBadge"></span></button></div>
   <div id="songBody"></div>`;
   drawSong();
@@ -501,7 +501,7 @@ function wordSheet(u, li) {
   const exSrc = SONG && line ? SONG.song.title : v?.ex?.[0] ? songName(v.ex[0].sid) : '';
   const freq = rank < 1000 ? `자주 쓰는 단어 · ${rank + 1}위` : rank < 10000 ? `빈도 ${rank + 1}위` : '드문 단어';
   let h = `<div class="ws-top"><div><div class="ws-word">${esc(key)}</div>${reading && reading !== key ? `<div class="ws-read">${esc(reading)}</div>` : ''}</div>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">${'speechSynthesis' in window ? `<button class="icon-btn" data-act="speak" data-t="${esc(reading || key)}" aria-label="발음 듣기" style="background:var(--paper2)">🔊</button>` : ''}${v ? `<span class="stamp">${isMastered(v) ? '習得' : '単語帳'}</span>` : ''}</div></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">${'speechSynthesis' in window ? `<button class="icon-btn" data-act="speak" data-t="${esc(reading || key)}" aria-label="발음 듣기" style="background:var(--paper2)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>` : ''}${v ? `<span class="stamp">${isMastered(v) ? '習得' : '単語帳'}</span>` : ''}</div></div>
     <div class="ws-tags">${pos ? `<span class="tag">${POSNAME[pos] || pos}</span>` : ''}<span class="tag">${freq}</span>${u.s !== key ? `<span class="tag">가사 속 모양 ${esc(u.s)}</span>` : ''}${v ? `<span class="tag red">복습 ${v.seen || 0}번 · 맞힘 ${v.ok || 0}</span>` : ''}</div>`;
   if (means.length) h += `<ol class="means">${means.map(m => `<li>${esc(m)}</li>`).join('')}</ol>`;
   if (!means.length || v) h += `<label class="field" style="margin:16px 0 0"><span>${means.length ? '뜻 고치기' : '사전에 없는 단어예요. 뜻을 직접 적어 주세요'}</span><input class="input" id="meanIn" placeholder="예) 사라지다" value="${esc(v ? v.m : '')}"></label>`;
@@ -510,7 +510,7 @@ function wordSheet(u, li) {
   h += `<div class="ws-actions">${v
     ? `<button class="btn primary" data-act="saveMean">뜻 저장</button><button class="btn ghost" data-act="delVocab">단어장에서 빼기</button>`
     : `<button class="btn red" data-act="addOne">단어장에 넣기</button><button class="btn ghost" data-act="knowOne">${S.known[key] ? '숨김 풀기' : '알아요'}</button>`}</div>
-    <a class="ext" href="https://ja.dict.naver.com/#/search?query=${encodeURIComponent(key)}" target="_blank" rel="noopener">네이버 일본어사전에서 더 보기 ↗</a>`;
+    <a class="ext" href="https://ja.dict.naver.com/#/search?query=${encodeURIComponent(key)}" target="_blank" rel="noopener">네이버 일본어사전에서 더 보기 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`;
   openSheet(h);
   WS = { u, li, key };
 }
@@ -576,7 +576,7 @@ function drawVocabList() {
   box.innerHTML = list.map(v => {
     const lv = Math.min(5, v.box || 0);
     return `<div class="vrow" data-act="vword" data-key="${esc(v.k)}"><div class="wj">${esc(v.k)}${v.r && v.r !== v.k ? `<small>${esc(v.r)}</small>` : ''}</div>
-      <div><div class="wk ${v.m ? '' : 'none'}">${esc(v.m || '뜻을 적어 주세요')}</div>${v.ex[0] ? `<div class="src">♪ ${esc(songName(v.ex[0].sid))}</div>` : ''}</div>
+      <div><div class="wk ${v.m ? '' : 'none'}">${esc(v.m || '뜻을 적어 주세요')}</div>${v.ex[0] ? `<div class="src"><svg class="ic xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>${esc(songName(v.ex[0].sid))}</div>` : ''}</div>
       <div class="meter ${isMastered(v) ? 'done' : ''}" title="외운 정도 ${lv}/5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= lv ? 'f' : ''}"></i>`).join('')}</div></div>`;
   }).join('');
 }
@@ -612,7 +612,7 @@ function viewQuiz() {
     <div class="modes">${MODES.map(([k, kj, t, d]) => `<button class="mode ${m === k ? 'on' : ''}" data-act="mode" data-m="${k}"><div class="mk-k">${kj}</div><b>${t}</b><span>${d}</span></button>`).join('')}</div>
     <div class="start-wrap">${c.due + c.fresh
       ? `<button class="btn red block" data-act="startQuiz" style="height:56px;font-size:17px">오늘 단어 ${Math.min(20, c.due + c.fresh)}개 시작</button>`
-      : `<div class="hint" style="margin-bottom:12px">🎉 <div>오늘 외울 단어를 다 했어요. 내일 다시 복습할 단어가 나와요.</div></div><button class="btn primary block" data-act="startQuiz" data-extra="1" style="height:56px">그래도 10문제 더 풀기</button>`}</div>`;
+      : `<div class="hint" style="margin-bottom:12px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><div>오늘 외울 단어를 다 했어요. 내일 다시 복습할 단어가 나와요.</div></div><button class="btn primary block" data-act="startQuiz" data-extra="1" style="height:56px">그래도 10문제 더 풀기</button>`}</div>`;
 }
 ACT.mode = el => { S.settings.mode = el.dataset.m; save(); $$('.mode').forEach(b => b.classList.toggle('on', b === el)); };
 ACT.startQuiz = async el => {
@@ -641,7 +641,7 @@ function viewPlay() {
   QUIZ.cur = { v, q, item };
   QUIZ.answered = false;
   const done = Math.min(QUIZ.i, QUIZ.total);
-  let h = `<div class="play"><div class="play-top"><button class="icon-btn" data-act="quitQuiz" aria-label="그만하기">✕</button>
+  let h = `<div class="play"><div class="play-top"><button class="icon-btn" data-act="quitQuiz" aria-label="그만하기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <div class="prog"><i style="width:${(done / Math.max(1, QUIZ.queue.length)) * 100}%"></i></div><span class="num">${QUIZ.i + 1}/${QUIZ.queue.length}</span></div>
     <div class="qcard" id="qcard"><div class="ask">${q.ask}</div>${q.prompt}</div>`;
   if (q.type === 'card') {
@@ -712,7 +712,7 @@ function makeQuestion(v) {
   if (type === 'blank') {
     const sameSong = others.filter(o => o.ex.some(x => x.sid === ex.sid)).map(o => o.ex.find(x => x.sid === ex.sid).s);
     const r = mcq(ex.s, sameSong.concat(others.map(o => o.k)), (n, bad) => fillFromPool('k', true, n + 3, null).filter(x => !bad.includes(x)).slice(0, n));
-    return { type, ask: '빈칸에 들어갈 말은?', prompt: `<div class="qline">${lineWithBlank(ex)}</div><div class="qhint">${ans ? '뜻: ' + esc(ans) : ''}${ans ? ' · ' : ''}♪ ${esc(songName(ex.sid))}</div>`, jpOpts: true, ...r };
+    return { type, ask: '빈칸에 들어갈 말은?', prompt: `<div class="qline">${lineWithBlank(ex)}</div><div class="qhint">${ans ? '뜻: ' + esc(ans) : ''}${ans ? ' · ' : ''}<svg class="ic xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg> ${esc(songName(ex.sid))}</div>`, jpOpts: true, ...r };
   }
   if (type === 'rev') {
     const r = mcq(v.k, others.map(o => o.k), (n, bad) => fillFromPool('k', true, n + 3, null).filter(x => !bad.includes(x)).slice(0, n));
@@ -816,7 +816,7 @@ function viewStats() {
   <div class="sec-h"><h2>이번 주</h2><span class="count">${wkN}문제 · 정답률 ${wkN ? Math.round(wkOk / wkN * 100) : 0}%</span></div>
   <div class="card"><div class="bars">${wk.map((l, i) => `<div class="bar ${dateKey(days[i]) === dateKey() ? 'now' : ''}"><i style="height:${(l.n / max) * 100}%">${l.n ? `<em>${l.n}</em>` : ''}</i><span>${'월화수목금토일'[i]}</span></div>`).join('')}</div></div>
 
-  <div class="sec-h"><h2>공부한 날</h2><span class="count">16 WEEKS · 누적 ${tot.n}문제</span></div>
+  <div class="sec-h"><h2>공부한 날</h2><span class="count">최근 16주 · 누적 ${tot.n}문제</span></div>
   <div class="card"><div class="cal">${cal.join('')}</div><div class="legend" style="margin-top:12px"><span>도장이 진할수록 많이 푼 날</span></div></div>
 
   ${songRows.length ? `<div class="sec-h"><h2>노래별 진도</h2><span class="count">빨강 다 외움 · 회색 외우는 중</span></div>

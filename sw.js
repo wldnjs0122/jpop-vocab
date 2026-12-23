@@ -1,6 +1,6 @@
 // 오프라인에서도 열리게 앱 파일을 기기에 저장해요.
 // 앱 파일을 고치면 아래 SHELL 버전 숫자를 올려 주세요. (사전은 따로 저장돼서 다시 받지 않아요)
-const SHELL = 'uta-shell-v1';
+const SHELL = 'uta-shell-v2';
 const DICT = 'uta-dict-v1';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'vendor/kuromoji/kuromoji.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
